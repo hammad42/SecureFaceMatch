@@ -1,7 +1,14 @@
 import cv2
 import matplotlib.pyplot as plt
+"""
+This code is used to  detect face from images 
+input is image path we provide link of input image in this variable
+(format slash is used to dig through child directory)
+return iamge having a square on face
 
-imagePath = 'backham7.jpeg'
+"""
+
+imagePath = 'E:/one drive/OneDrive - cloud.neduet.edu.pk/study/thesis/Practical data/workspace/SecureFaceMatch/images_databases/backham4.jpeg'
 img = cv2.imread(imagePath)
 print(img.shape)
 gray_image = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)

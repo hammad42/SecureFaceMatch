@@ -2,6 +2,10 @@ import face_recognition
 import os
 import time
 
+"""
+old code structure of face_match in which input image compared with images in databases and images in database are in jpg form it takes 10 times more time when we save encoding 
+in different folder
+"""
 # Record the start time
 start_time = time.time()
 directory_path=r"E:/one drive/OneDrive - cloud.neduet.edu.pk/study/thesis/Practical data/workspace/images_databases"
