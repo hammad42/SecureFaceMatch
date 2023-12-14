@@ -76,4 +76,5 @@ def face_match(known_image_path, directory_path):
 
 directory_path = r"E:/one drive/OneDrive - cloud.neduet.edu.pk/study/thesis/Practical data/workspace/SecureFaceMatch/database encodings/face_encodings.pkl"
 known_image_path = r"E:\one drive\OneDrive - cloud.neduet.edu.pk\study/thesis/Practical data/workspace/SecureFaceMatch/test images/backham2.jpeg"
-face_match(known_image_path, directory_path)
+recognized_person=face_match(known_image_path, directory_path)
+print(recognized_person)
