@@ -5,7 +5,6 @@ import pickle
 import logging
 import time
 
-
 def face_match(known_image_path, directory_path):
     logs_folder = "logs"
     if not os.path.exists(logs_folder):
