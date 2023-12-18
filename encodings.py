@@ -1,7 +1,7 @@
 import face_recognition
 import os
 import pickle
-directory_path=r"E:/one drive/OneDrive - cloud.neduet.edu.pk/study/thesis/Practical data/workspace/images_databases"
+directory_path=r"E:/one drive/OneDrive - cloud.neduet.edu.pk/study/thesis/Practical data/workspace/SecureFaceMatch/images_databases/processing zone"
 
 database_list= os.listdir(directory_path)
 print(database_list)
