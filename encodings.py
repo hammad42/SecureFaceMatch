@@ -3,19 +3,31 @@ import os
 import pickle_read as read
 import pickle_write as write
 from move_blob import move
+import logging
+import time
 
 def encoding(processingzone_path,processedzone_path,database_file):
     #procesing zone path is actual jpg file which need to iclude ddatabse encoding 
     #database file is the link of encodings file .pkl
+    logs_folder = "encodings_logs"
+    if not os.path.exists(logs_folder):
+        os.makedirs(logs_folder)
+    timestamp = time.strftime("%Y%m%d%H%M%S")
+    log_file_path = os.path.join(logs_folder, f"encodings_{timestamp}.txt")
+    logging.basicConfig(filename=log_file_path, level=logging.INFO, format='%(asctime)s - %(levelname)s: %(message)s')
+    start_time = time.time()
     
+    logging.info("STEP 1 --------->   checking files in processing zone.")
     database_list= os.listdir(processingzone_path)
     
     print(database_list)
+    logging.info(f"Files found in processing zone --------->   {database_list}")
     dictt={}
     if len(database_list)>0:
         for image in database_list:
             image_path=fr"{processingzone_path}/{image}"
             try:
+                logging.info(f"STEP 2 --------->   Generating encodings for {image_path}.")
                 database=face_recognition.load_image_file(image_path)
                 unknown_encoding = face_recognition.face_encodings(database)[0]
                 # Add the encoding to the dictionary
@@ -27,10 +39,22 @@ def encoding(processingzone_path,processedzone_path,database_file):
                 exit(1)
     else:
         print("There is no file in processing zone")
+        logging.info("There is no files inside processsing zone")
+        print(f"Logs are available in: {log_file_path}")
+
         return "There is no file in processing zone"
+    
+    logging.info("STEP 3 --------->   reading pickle files indatabase.")
     database_data=read.read_pickle(database_file)
+    logging.info("STEP 4 --------->   updating pickle files.")
     database_data.update(dictt)
+    logging.info("STEP 5 --------->   Dumping pickle files in database.")
     write.write_pickle(database_file,database_data)
+
+    end_time = time.time()
+    elapsed_time = end_time - start_time
+    logging.info(f"Execution time: {elapsed_time} seconds")
+    print(f"Logs are available in: {log_file_path}")
     
     
         
