@@ -72,7 +72,7 @@ def face_match(known_image_path, directory_path):
 
     return true_keys
 
-directory_path = r"E:/study/thesis/Practical data/workspace/SecureFaceMatch/database encodings/face_encodings.pkl"
-known_image_path = r"E:/study/thesis/Practical data/workspace/SecureFaceMatch/test images/abc.jpg"
+directory_path = r"E:/study/thesis/Practical_data/workspace/SecureFaceMatch/database_encodings/face_encodings.pkl"
+known_image_path = r"E:/study/thesis/Practical_data/workspace/SecureFaceMatch/test_images/urvashi.jpeg"
 recognized_person=face_match(known_image_path, directory_path)
 print(recognized_person)

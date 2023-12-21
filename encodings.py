@@ -5,13 +5,31 @@ import pickle_write as write
 from move_blob import move
 import logging
 import time
+import argparse
 
-def encoding(processingzone_path,processedzone_path,database_file):
+def encoding():
     #procesing zone path is actual jpg file which need to iclude ddatabse encoding 
     #database file is the link of encodings file .pkl
+    try:
+        parser = argparse.ArgumentParser(description='This file is used to create encodings for new peoples to add in database.')
+        parser.add_argument('processingzone_path', help='Input the path of original files which need to encode')
+        parser.add_argument('processedzone_path', help='Input the path where all original files moves after processing')
+        parser.add_argument('database_file', help='Input the path of database file in which encodings need to append')
+        args = parser.parse_args()
+        processingzone_path=args.processingzone_path
+        processedzone_path=args.processedzone_path
+        database_file=args.database_file
+
+    except argparse.ArgumentError as e:
+        print(f"Error parsing command-line arguments: {e}")
+    except Exception as e:
+        print(f"An unexpected error occurred: {e}")
+
     logs_folder = "encodings_logs"
+    ### need to implement try and except
     if not os.path.exists(logs_folder):
         os.makedirs(logs_folder)
+    ### need to implement try and except
     timestamp = time.strftime("%Y%m%d%H%M%S")
     log_file_path = os.path.join(logs_folder, f"encodings_{timestamp}.txt")
     logging.basicConfig(filename=log_file_path, level=logging.INFO, format='%(asctime)s - %(levelname)s: %(message)s')
@@ -64,5 +82,5 @@ if __name__=='__main__':
     database_file=r"E:/study/thesis/Practical data/workspace/SecureFaceMatch/database encodings/face_encodings.pkl"
     processedzone_path=r"E:/study/thesis/Practical data/workspace/SecureFaceMatch/images_databases/processed zone"
 
-    encoding(directory_path,processedzone_path,database_file)    
+    encoding()    
 
