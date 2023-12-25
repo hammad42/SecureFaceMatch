@@ -10,6 +10,7 @@ import argparse
 def encoding():
     #procesing zone path is actual jpg file which need to iclude ddatabse encoding 
     #database file is the link of encodings file .pkl
+    logging.info("STEP 1 --------->   Extracting arguments.")
     try:
         parser = argparse.ArgumentParser(description='This file is used to create encodings for new peoples to add in database.')
         parser.add_argument('processingzone_path', help='Input the path of original files which need to encode')
@@ -35,7 +36,7 @@ def encoding():
     logging.basicConfig(filename=log_file_path, level=logging.INFO, format='%(asctime)s - %(levelname)s: %(message)s')
     start_time = time.time()
     
-    logging.info("STEP 1 --------->   checking files in processing zone.")
+    logging.info("STEP 2 --------->   checking files in processing zone.")
     database_list= os.listdir(processingzone_path)
     
     print(database_list)
@@ -45,7 +46,7 @@ def encoding():
         for image in database_list:
             image_path=fr"{processingzone_path}/{image}"
             try:
-                logging.info(f"STEP 2 --------->   Generating encodings for {image_path}.")
+                logging.info(f"STEP 3 --------->   Generating encodings for {image_path}.")
                 database=face_recognition.load_image_file(image_path)
                 unknown_encoding = face_recognition.face_encodings(database)[0]
                 # Add the encoding to the dictionary
@@ -62,11 +63,11 @@ def encoding():
 
         return "There is no file in processing zone"
     
-    logging.info("STEP 3 --------->   reading pickle files indatabase.")
+    logging.info("STEP 4 --------->   reading pickle files indatabase.")
     database_data=read.read_pickle(database_file)
-    logging.info("STEP 4 --------->   updating pickle files.")
+    logging.info("STEP 5 --------->   updating pickle files.")
     database_data.update(dictt)
-    logging.info("STEP 5 --------->   Dumping pickle files in database.")
+    logging.info("STEP 6 --------->   Dumping pickle files in database.")
     write.write_pickle(database_file,database_data)
 
     end_time = time.time()
