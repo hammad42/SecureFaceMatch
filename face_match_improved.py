@@ -1,7 +1,7 @@
 import face_recognition
 import os
 import time
-import pickle
+from pickle_read import read_pickle as read
 import logging
 
 def face_match(known_image_path, directory_path):
@@ -32,8 +32,7 @@ def face_match(known_image_path, directory_path):
     try:
         logging.info("STEP 2 --------->   Reading encodings from database")
         # Load encodings database
-        with open(directory_path, 'rb') as encodings_file:
-            encodings_database = pickle.load(encodings_file)
+        encodings_database = read(directory_path)
     except FileNotFoundError as e:
         logging.error(f"Error: {e}. Make sure the file paths for encoding database is correct.")
         print(f"Logs are available in: {log_file_path}")
@@ -73,6 +72,7 @@ def face_match(known_image_path, directory_path):
     return true_keys
 
 directory_path = r"E:/study/thesis/Practical_data/workspace/SecureFaceMatch/database_encodings/face_encodings.pkl"
-known_image_path = r"E:/study/thesis/Practical_data/workspace/SecureFaceMatch/test_images/urvashi.jpeg"
+known_image_path = r"E:/study/thesis/Practical_data/workspace/SecureFaceMatch/test_images/abc.jpg"
 recognized_person=face_match(known_image_path, directory_path)
 print(recognized_person)
+
