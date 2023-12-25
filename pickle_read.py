@@ -1,6 +1,9 @@
 import pickle
 
 def read_pickle(filename):
+    """
+    filename(str): name of file which contains encoodings of all pictures eg: face_encodings.pkl
+    """
     try:
         with open(filename,'rb') as file:
             loaded_data = pickle.load(file)
