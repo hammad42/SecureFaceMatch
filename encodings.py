@@ -10,7 +10,19 @@ import argparse
 def encoding():
     #procesing zone path is actual jpg file which need to iclude ddatabse encoding 
     #database file is the link of encodings file .pkl
+
+    logs_folder = "encodings_logs"
+    ### need to implement try and except
+    if not os.path.exists(logs_folder):
+        os.makedirs(logs_folder)
+    ### need to implement try and except
+    timestamp = time.strftime("%Y%m%d%H%M%S")
+    log_file_path = os.path.join(logs_folder, f"encodings_{timestamp}.txt")
+    logging.basicConfig(filename=log_file_path, level=logging.INFO, format='%(asctime)s - %(levelname)s: %(message)s')
+    start_time = time.time()
+
     logging.info("STEP 1 --------->   Extracting arguments.")
+    print("STEP 1 --------->   Extracting arguments.")
     try:
         parser = argparse.ArgumentParser(description='This file is used to create encodings for new peoples to add in database.')
         parser.add_argument('processingzone_path', help='Input the path of original files which need to encode')
@@ -26,17 +38,9 @@ def encoding():
     except Exception as e:
         print(f"An unexpected error occurred: {e}")
 
-    logs_folder = "encodings_logs"
-    ### need to implement try and except
-    if not os.path.exists(logs_folder):
-        os.makedirs(logs_folder)
-    ### need to implement try and except
-    timestamp = time.strftime("%Y%m%d%H%M%S")
-    log_file_path = os.path.join(logs_folder, f"encodings_{timestamp}.txt")
-    logging.basicConfig(filename=log_file_path, level=logging.INFO, format='%(asctime)s - %(levelname)s: %(message)s')
-    start_time = time.time()
     
     logging.info("STEP 2 --------->   checking files in processing zone.")
+    print("STEP 2 --------->   checking files in processing zone.")
     database_list= os.listdir(processingzone_path)
     
     print(database_list)
@@ -47,12 +51,13 @@ def encoding():
             image_path=fr"{processingzone_path}/{image}"
             try:
                 logging.info(f"STEP 3 --------->   Generating encodings for {image_path}.")
+                print(f"STEP 3 --------->   Generating encodings for {image_path}.")
                 database=face_recognition.load_image_file(image_path)
                 unknown_encoding = face_recognition.face_encodings(database)[0]
                 # Add the encoding to the dictionary
+                image=image.split(".")[0]
                 dictt[image] = unknown_encoding 
-                processedzone_path_image=fr"{processedzone_path}/{image}"
-                move(image_path,processedzone_path_image)
+                
             except Exception as e:
                 print(f"Error: {e}. An unexpected error occurred.")
                 exit(1)
@@ -63,12 +68,31 @@ def encoding():
 
         return "There is no file in processing zone"
     
-    logging.info("STEP 4 --------->   reading pickle files indatabase.")
+    logging.info("STEP 4 --------->   reading pickle files in database.")
+    print("STEP 4 --------->   reading pickle files in database.")
     database_data=read.read_pickle(database_file)
+    if isinstance(database_data,str):
+        print("There is no file in database contains encodings.")
+        logging.info("STEP 4A --------->   There is no file in database contains encodings.")
+        print("STEP 4A --------->   There is no file in database contains encodings.")
+        logging.info("Creating file...")
+        print("Creating file...")
+        database_data={}
+    else:
+        pass
+        
+
     logging.info("STEP 5 --------->   updating pickle files.")
+    print("STEP 5 --------->   updating pickle files.")
     database_data.update(dictt)
     logging.info("STEP 6 --------->   Dumping pickle files in database.")
+    print("STEP 6 --------->   Dumping pickle files in database.")
     write.write_pickle(database_file,database_data)
+    for file_ in database_list:
+        processedzone_path_image=fr"{processedzone_path}/{file_}"
+        move(f"{processingzone_path}/{file_}",processedzone_path_image)
+
+
 
     end_time = time.time()
     elapsed_time = end_time - start_time
@@ -81,7 +105,7 @@ def encoding():
 if __name__=='__main__': 
     directory_path=r"E:/study/thesis/Practical data/workspace/SecureFaceMatch/images_databases/processing zone"
     database_file=r"E:/study/thesis/Practical data/workspace/SecureFaceMatch/database encodings/face_encodings.pkl"
-    processedzone_path=r"E:/study/thesis/Practical data/workspace/SecureFaceMatch/images_databases/processed zone"
+    processedzone_path=r"E:/study/thesis/Practical_data/workspace/SecureFaceMatch/images_databases/processed_zone"
 
     encoding()    
 
