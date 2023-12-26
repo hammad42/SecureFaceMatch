@@ -1,7 +1,0 @@
-2023-12-21 14:21:02,533 - INFO: STEP 1 --------->   checking files in processing zone.
-2023-12-21 14:21:02,533 - INFO: Files found in processing zone --------->   ['Urvashi Rutella.webp']
-2023-12-21 14:21:02,533 - INFO: STEP 2 --------->   Generating encodings for E:/study/thesis/Practical_data/workspace/SecureFaceMatch/images_databases/processing_zone/Urvashi Rutella.webp.
-2023-12-21 14:21:03,231 - INFO: STEP 3 --------->   reading pickle files indatabase.
-2023-12-21 14:21:03,232 - INFO: STEP 4 --------->   updating pickle files.
-2023-12-21 14:21:03,232 - INFO: STEP 5 --------->   Dumping pickle files in database.
-2023-12-21 14:21:03,233 - INFO: Execution time: 0.700129508972168 seconds
