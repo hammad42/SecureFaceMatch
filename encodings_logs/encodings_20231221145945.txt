@@ -1,3 +1,0 @@
-2023-12-21 14:59:45,746 - INFO: STEP 1 --------->   checking files in processing zone.
-2023-12-21 14:59:45,747 - INFO: Files found in processing zone --------->   []
-2023-12-21 14:59:45,747 - INFO: There is no files inside processsing zone
