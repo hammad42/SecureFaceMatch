@@ -6,6 +6,7 @@ from move_blob import move
 import logging
 import time
 import argparse
+from file_or_directory import checking_file_or_directory
 
 def encoding():
     #procesing zone path is actual jpg file which need to iclude ddatabse encoding 
@@ -29,9 +30,30 @@ def encoding():
         parser.add_argument('processedzone_path', help='Input the path where all original files moves after processing')
         parser.add_argument('database_file', help='Input the path of database file in which encodings need to append')
         args = parser.parse_args()
-        processingzone_path=args.processingzone_path
-        processedzone_path=args.processedzone_path
-        database_file=args.database_file
+        processingzone_path=args.processingzone_path #this shouls be directory
+        if checking_file_or_directory(processingzone_path)=="folder":
+            print("STEP 1a --------->   processing zone is a folder.")
+            logging.info("STEP 1a --------->   processing zone is a folder.")
+        else:
+            print("STEP 1a --------->   processing zone is not a folder. Kindly input processing zone folder name.")
+            logging.info("STEP 1a --------->   processing zone is not a folder. Kindly input processing zone folder name.")
+            return "processing zone is not a folder"
+        processedzone_path=args.processedzone_path #this shouls be directory
+        if checking_file_or_directory(processedzone_path)=="folder":
+            print("STEP 1a --------->   processed zone is a folder.")
+            logging.info("STEP 1a --------->   processed zone is a folder.")
+        else:
+            print("STEP 1a --------->   processed zone is not a folder. Kindly input processed zone folder name.")
+            logging.info("STEP 1a --------->   processed zone is not a folder. Kindly input processed zone folder name.")
+            return "processed zone is not a folder"
+        database_file=args.database_file #this should be a file
+        if checking_file_or_directory(database_file)=="file":
+            print("STEP 1a --------->   encodings is a file.")
+            logging.info("STEP 1a --------->   encodings is a file.")
+        else:
+            print("STEP 1a --------->   encodings is not a file. Kindly input encodings file name or encoding file may not be present.")
+            logging.info("STEP 1a --------->   encodings is not a file. Kindly input encodings file name or encoding file may not be present.")
+            return "encodings is not a file"
 
     except argparse.ArgumentError as e:
         print(f"Error parsing command-line arguments: {e}")
@@ -70,7 +92,9 @@ def encoding():
     
     logging.info("STEP 4 --------->   reading pickle files in database.")
     print("STEP 4 --------->   reading pickle files in database.")
+    
     database_data=read.read_pickle(database_file)
+    
     if isinstance(database_data,str):
         print("There is no file in database contains encodings.")
         logging.info("STEP 4A --------->   There is no file in database contains encodings.")
