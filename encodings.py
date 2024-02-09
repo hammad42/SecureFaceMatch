@@ -26,8 +26,8 @@ def encoding():
     print("STEP 1 --------->   Extracting arguments.")
     try:
         parser = argparse.ArgumentParser(description='This file is used to create encodings for new peoples to add in database.')
-        parser.add_argument('processingzone_path', help='Input the path of original files which need to encode')
-        parser.add_argument('processedzone_path', help='Input the path where all original files moves after processing')
+        parser.add_argument('processingzone_path', help='Input the path of folder which contains original files which need to encode')
+        parser.add_argument('processedzone_path', help='Input the path of folder where all original files moves after processing')
         parser.add_argument('database_file', help='Input the path of database file in which encodings need to append')
         args = parser.parse_args()
         processingzone_path=args.processingzone_path #this shouls be directory
@@ -46,14 +46,38 @@ def encoding():
             print("STEP 1a --------->   processed zone is not a folder. Kindly input processed zone folder name.")
             logging.info("STEP 1a --------->   processed zone is not a folder. Kindly input processed zone folder name.")
             return "processed zone is not a folder"
+        
+
         database_file=args.database_file #this should be a file
-        if checking_file_or_directory(database_file)=="file":
+        if checking_file_or_directory(database_file)=="file" and database_file.endswith(".pkl"):
             print("STEP 1a --------->   encodings is a file.")
             logging.info("STEP 1a --------->   encodings is a file.")
         else:
-            print("STEP 1a --------->   encodings is not a file. Kindly input encodings file name or encoding file may not be present.")
-            logging.info("STEP 1a --------->   encodings is not a file. Kindly input encodings file name or encoding file may not be present.")
-            return "encodings is not a file"
+            if checking_file_or_directory(database_file)=="folder":
+                print("STEP 1a --------->   encodings is not a file. Kindly input encodings file name.")
+                logging.info("STEP 1a --------->   encodings is not a file. Kindly input encodings file name.")
+                return 
+            elif os.path.exists(database_file)!= True:
+                database_file = input("you entered a file which is not pickel. input fully qualified name of file with its directory which is pickel")
+                with open(database_file, 'wb') as f:
+                    pass  # This line does nothing, effectively creating an empty file
+                file_empty=True
+                print("STEP 1a --------->   empty pickel file created.")
+                logging.info("STEP 1a --------->  empty pickel file created.")
+                if checking_file_or_directory(database_file)=="file" and database_file.endswith(".pkl"): #if keyboared intrupts here code will continue to run its  a bug
+                    print("STEP 1a --------->   encodings is a file.")
+                    logging.info("STEP 1a --------->   encodings is a file.")
+                else:
+                    print("STEP 1a --------->   failed to enter right file name.")
+                    logging.info("STEP 1a --------->   failed to enter right file name.")
+                    return
+            else:
+                print("STEP 1a --------->   only takes pickel file.")
+                logging.info("STEP 1a --------->   only takes pickel file.")
+                return
+
+
+
 
     except argparse.ArgumentError as e:
         print(f"Error parsing command-line arguments: {e}")
@@ -92,8 +116,10 @@ def encoding():
     
     logging.info("STEP 4 --------->   reading pickle files in database.")
     print("STEP 4 --------->   reading pickle files in database.")
-    
-    database_data=read.read_pickle(database_file)
+    if file_empty!=True:
+        database_data=read.read_pickle(database_file)
+    else:
+        database_data={}
     
     if isinstance(database_data,str):
         print("There is no file in database contains encodings.")
