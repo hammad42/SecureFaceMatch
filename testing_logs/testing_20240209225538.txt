@@ -1,0 +1,74 @@
+2024-02-09 22:55:38,717 - INFO: ['e:/study/thesis/Practical_data/workspace/SecureFaceMatch/face_compare/Scripts/python.exe', 'e:/study/thesis/Practical_data/workspace/SecureFaceMatch/main.py', 'E:/study/thesis/Practical_data/workspace/SecureFaceMatch/test_images/Aishwarya Rai/Aishwarya Rai1.jpeg', 'E:/study/thesis/Practical_data/workspace/SecureFaceMatch/database_encodings/encodings.pkl']
+2024-02-09 22:55:38,717 - INFO: Aishwarya Rai1.jpeg
+2024-02-09 22:55:41,520 - INFO: Command executed successfully.
+2024-02-09 22:55:41,520 - INFO: Output: Logs are available in: logs\face_match_log_20240209225540.txt
+['Aishwarya Rai']
+
+2024-02-09 22:55:41,520 - INFO: ['e:/study/thesis/Practical_data/workspace/SecureFaceMatch/face_compare/Scripts/python.exe', 'e:/study/thesis/Practical_data/workspace/SecureFaceMatch/main.py', 'E:/study/thesis/Practical_data/workspace/SecureFaceMatch/test_images/Aishwarya Rai/Aishwarya Rai2.jpeg', 'E:/study/thesis/Practical_data/workspace/SecureFaceMatch/database_encodings/encodings.pkl']
+2024-02-09 22:55:41,520 - INFO: Aishwarya Rai2.jpeg
+2024-02-09 22:55:44,353 - INFO: Command executed successfully.
+2024-02-09 22:55:44,353 - INFO: Output: Logs are available in: logs\face_match_log_20240209225543.txt
+['Aishwarya Rai']
+
+2024-02-09 22:55:44,353 - INFO: ['e:/study/thesis/Practical_data/workspace/SecureFaceMatch/face_compare/Scripts/python.exe', 'e:/study/thesis/Practical_data/workspace/SecureFaceMatch/main.py', 'E:/study/thesis/Practical_data/workspace/SecureFaceMatch/test_images/Aishwarya Rai/Aishwarya Rai3.jpeg', 'E:/study/thesis/Practical_data/workspace/SecureFaceMatch/database_encodings/encodings.pkl']
+2024-02-09 22:55:44,354 - INFO: Aishwarya Rai3.jpeg
+2024-02-09 22:55:47,172 - INFO: Command executed successfully.
+2024-02-09 22:55:47,172 - INFO: Output: Logs are available in: logs\face_match_log_20240209225546.txt
+['Aishwarya Rai']
+
+2024-02-09 22:55:47,173 - INFO: ['e:/study/thesis/Practical_data/workspace/SecureFaceMatch/face_compare/Scripts/python.exe', 'e:/study/thesis/Practical_data/workspace/SecureFaceMatch/main.py', 'E:/study/thesis/Practical_data/workspace/SecureFaceMatch/test_images/Ali Zafar/Ali Zafar1.jpeg', 'E:/study/thesis/Practical_data/workspace/SecureFaceMatch/database_encodings/encodings.pkl']
+2024-02-09 22:55:47,173 - INFO: Ali Zafar1.jpeg
+2024-02-09 22:55:49,989 - INFO: Command executed successfully.
+2024-02-09 22:55:49,990 - INFO: Output: Logs are available in: logs\face_match_log_20240209225549.txt
+['Ali Zafar']
+
+2024-02-09 22:55:49,991 - INFO: ['e:/study/thesis/Practical_data/workspace/SecureFaceMatch/face_compare/Scripts/python.exe', 'e:/study/thesis/Practical_data/workspace/SecureFaceMatch/main.py', 'E:/study/thesis/Practical_data/workspace/SecureFaceMatch/test_images/Ali Zafar/Ali Zafar2.jpeg', 'E:/study/thesis/Practical_data/workspace/SecureFaceMatch/database_encodings/encodings.pkl']
+2024-02-09 22:55:49,991 - INFO: Ali Zafar2.jpeg
+2024-02-09 22:55:52,886 - INFO: Command executed successfully.
+2024-02-09 22:55:52,887 - INFO: Output: Logs are available in: logs\face_match_log_20240209225552.txt
+['Ali Zafar']
+
+2024-02-09 22:55:52,888 - INFO: ['e:/study/thesis/Practical_data/workspace/SecureFaceMatch/face_compare/Scripts/python.exe', 'e:/study/thesis/Practical_data/workspace/SecureFaceMatch/main.py', 'E:/study/thesis/Practical_data/workspace/SecureFaceMatch/test_images/Atif Aslam/Atif Aslam1.jpeg', 'E:/study/thesis/Practical_data/workspace/SecureFaceMatch/database_encodings/encodings.pkl']
+2024-02-09 22:55:52,888 - INFO: Atif Aslam1.jpeg
+2024-02-09 22:55:55,964 - INFO: Command executed successfully.
+2024-02-09 22:55:55,964 - INFO: Output: Logs are available in: logs\face_match_log_20240209225555.txt
+['Atif Aslam']
+
+2024-02-09 22:55:55,965 - INFO: ['e:/study/thesis/Practical_data/workspace/SecureFaceMatch/face_compare/Scripts/python.exe', 'e:/study/thesis/Practical_data/workspace/SecureFaceMatch/main.py', 'E:/study/thesis/Practical_data/workspace/SecureFaceMatch/test_images/Atif Aslam/Atif Aslam2.jpeg', 'E:/study/thesis/Practical_data/workspace/SecureFaceMatch/database_encodings/encodings.pkl']
+2024-02-09 22:55:55,965 - INFO: Atif Aslam2.jpeg
+2024-02-09 22:55:58,674 - INFO: Command executed successfully.
+2024-02-09 22:55:58,674 - INFO: Output: Logs are available in: logs\face_match_log_20240209225558.txt
+['Atif Aslam']
+
+2024-02-09 22:55:58,674 - INFO: ['e:/study/thesis/Practical_data/workspace/SecureFaceMatch/face_compare/Scripts/python.exe', 'e:/study/thesis/Practical_data/workspace/SecureFaceMatch/main.py', 'E:/study/thesis/Practical_data/workspace/SecureFaceMatch/test_images/Atif Aslam/Atif Aslam3.jpeg', 'E:/study/thesis/Practical_data/workspace/SecureFaceMatch/database_encodings/encodings.pkl']
+2024-02-09 22:55:58,674 - INFO: Atif Aslam3.jpeg
+2024-02-09 22:56:01,163 - INFO: Command executed successfully.
+2024-02-09 22:56:01,163 - INFO: Output: Logs are available in: logs\face_match_log_20240209225600.txt
+['Atif Aslam']
+
+2024-02-09 22:56:01,163 - INFO: ['e:/study/thesis/Practical_data/workspace/SecureFaceMatch/face_compare/Scripts/python.exe', 'e:/study/thesis/Practical_data/workspace/SecureFaceMatch/main.py', 'E:/study/thesis/Practical_data/workspace/SecureFaceMatch/test_images/Barack Obama/Barack Obama1.jpeg', 'E:/study/thesis/Practical_data/workspace/SecureFaceMatch/database_encodings/encodings.pkl']
+2024-02-09 22:56:01,163 - INFO: Barack Obama1.jpeg
+2024-02-09 22:56:03,704 - INFO: Command executed successfully.
+2024-02-09 22:56:03,704 - INFO: Output: Logs are available in: logs\face_match_log_20240209225603.txt
+['Barack Obama']
+
+2024-02-09 22:56:03,704 - INFO: ['e:/study/thesis/Practical_data/workspace/SecureFaceMatch/face_compare/Scripts/python.exe', 'e:/study/thesis/Practical_data/workspace/SecureFaceMatch/main.py', 'E:/study/thesis/Practical_data/workspace/SecureFaceMatch/test_images/Barack Obama/Barack Obama2.jpeg', 'E:/study/thesis/Practical_data/workspace/SecureFaceMatch/database_encodings/encodings.pkl']
+2024-02-09 22:56:03,704 - INFO: Barack Obama2.jpeg
+2024-02-09 22:56:06,166 - INFO: Command executed successfully.
+2024-02-09 22:56:06,166 - INFO: Output: Logs are available in: logs\face_match_log_20240209225605.txt
+['Barack Obama']
+
+2024-02-09 22:56:06,166 - INFO: ['e:/study/thesis/Practical_data/workspace/SecureFaceMatch/face_compare/Scripts/python.exe', 'e:/study/thesis/Practical_data/workspace/SecureFaceMatch/main.py', 'E:/study/thesis/Practical_data/workspace/SecureFaceMatch/test_images/Barack Obama/Barack Obama3.jpeg', 'E:/study/thesis/Practical_data/workspace/SecureFaceMatch/database_encodings/encodings.pkl']
+2024-02-09 22:56:06,166 - INFO: Barack Obama3.jpeg
+2024-02-09 22:56:08,902 - INFO: Command executed successfully.
+2024-02-09 22:56:08,902 - INFO: Output: Logs are available in: logs\face_match_log_20240209225608.txt
+['Barack Obama']
+
+2024-02-09 22:56:08,903 - INFO: ['e:/study/thesis/Practical_data/workspace/SecureFaceMatch/face_compare/Scripts/python.exe', 'e:/study/thesis/Practical_data/workspace/SecureFaceMatch/main.py', 'E:/study/thesis/Practical_data/workspace/SecureFaceMatch/test_images/David Backham/backham1.jpeg', 'E:/study/thesis/Practical_data/workspace/SecureFaceMatch/database_encodings/encodings.pkl']
+2024-02-09 22:56:08,903 - INFO: backham1.jpeg
+2024-02-09 22:56:11,340 - INFO: Command executed successfully.
+2024-02-09 22:56:11,340 - INFO: Output: Logs are available in: logs\face_match_log_20240209225610.txt
+['David Backham', 'Tom Cruise']
+
+2024-02-09 22:56:11,341 - INFO: ['e:/study/thesis/Practical_data/workspace/SecureFaceMatch/face_compare/Scripts/python.exe', 'e:/study/thesis/Practical_data/workspace/SecureFaceMatch/main.py', 'E:/study/thesis/Practical_data/workspace/SecureFaceMatch/test_images/David Backham/backham2.jpeg', 'E:/study/thesis/Practical_data/workspace/SecureFaceMatch/database_encodings/encodings.pkl']
+2024-02-09 22:56:11,341 - INFO: backham2.jpeg

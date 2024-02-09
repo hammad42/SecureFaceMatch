@@ -99,4 +99,5 @@ def face_match():
 
 # directory_path = r"E:/study/thesis/Practical_data/workspace/SecureFaceMatch/database_encodings/face_encodings.pkl"
 # known_image_path = r"E:/study/thesis/Practical_data/workspace/SecureFaceMatch/test_images/abc.jpg"
+#e:/study/thesis/Practical_data/workspace/SecureFaceMatch/face_compare/Scripts/python.exe e:/study/thesis/Practical_data/workspace/SecureFaceMatch/main.py "E:\study\thesis\Practical_data\workspace\SecureFaceMatch\test_images\Morgan Freeman\Morgan Freeman2.jpeg" "E:\study\thesis\Practical_data\workspace\SecureFaceMatch\database_encodings\encodings.pkl"
 print(face_match())
