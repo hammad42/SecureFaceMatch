@@ -1,12 +1,12 @@
 import face_recognition
 import os
-import pickle_read as read
-import pickle_write as write
-from move_blob import move
+import src.pickle_read as read
+import src.pickle_write as write
+from src.move_blob import move
 import logging
 import time
 import argparse
-from file_or_directory import checking_file_or_directory
+from src.file_or_directory import checking_file_or_directory
 
 def encoding():
     #procesing zone path is actual jpg file which need to iclude ddatabse encoding 
@@ -52,6 +52,7 @@ def encoding():
         if checking_file_or_directory(database_file)=="file" and database_file.endswith(".pkl"):
             print("STEP 1a --------->   encodings is a file.")
             logging.info("STEP 1a --------->   encodings is a file.")
+            file_empty=False
         else:
             if checking_file_or_directory(database_file)=="folder":
                 print("STEP 1a --------->   encodings is not a file. Kindly input encodings file name.")
@@ -114,12 +115,13 @@ def encoding():
 
         return "There is no file in processing zone"
     
-    logging.info("STEP 4 --------->   reading pickle files in database.")
-    print("STEP 4 --------->   reading pickle files in database.")
-    if file_empty!=True:
-        database_data=read.read_pickle(database_file)
-    else:
+    logging.info("STEP 4 --------->   reading pickle file in database.")
+    print("STEP 4 --------->   reading pickle file in database.")
+    if file_empty==True:
         database_data={}
+    else:
+        database_data=read.read_pickle(database_file)
+        
     
     if isinstance(database_data,str):
         print("There is no file in database contains encodings.")

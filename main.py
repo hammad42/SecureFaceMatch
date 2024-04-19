@@ -1,7 +1,7 @@
 import face_recognition
 import os
 import time
-from pickle_read import read_pickle as read
+from src.pickle_read import read_pickle as read
 import logging
 import argparse
 
@@ -16,6 +16,7 @@ def face_match():
 
     # Record the start time
     start_time = time.time()
+    
     logging.info("STEP 1 --------->   Extracting arguments.")
     try:
         parser = argparse.ArgumentParser(description='This file is used to create encodings for new peoples to add in database.')
