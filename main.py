@@ -19,7 +19,7 @@ def face_match():
     
     logging.info("STEP 1 --------->   Extracting arguments.")
     try:
-        parser = argparse.ArgumentParser(description='This file is used to create encodings for new peoples to add in database.')
+        parser = argparse.ArgumentParser(description='This file is used to Recognize person in image.')
         parser.add_argument('known_image_path', help='Input the path of which needs to recognize')
         parser.add_argument('directory_path', help='Input the path where encodings file is present')
 
