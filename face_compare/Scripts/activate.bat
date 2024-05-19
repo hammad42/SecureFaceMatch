@@ -8,7 +8,7 @@ if defined _OLD_CODEPAGE (
     "%SystemRoot%\System32\chcp.com" 65001 > nul
 )
 
-set VIRTUAL_ENV=E:\one drive\OneDrive - cloud.neduet.edu.pk\study\thesis\Practical data\workspace\face_compare
+set VIRTUAL_ENV=E:\study\thesis\SecureFaceMatch\face_compare
 
 if not defined PROMPT set PROMPT=$P$G
 

@@ -1,0 +1,2 @@
+capture image from webcam and load that image to processing folder 
+and after recognize
