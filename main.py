@@ -6,7 +6,7 @@ import logging
 import argparse
 
 def face_match():
-    logs_folder = "logs"
+    logs_folder = "/home/hammad/thesis/SecureFaceMatch-main/logs"
     if not os.path.exists(logs_folder):
         os.makedirs(logs_folder)
     # Set up logging
@@ -26,6 +26,7 @@ def face_match():
         args = parser.parse_args()
         known_image_path=args.known_image_path
         directory_path=args.directory_path
+        #print("directory_path:", directory_path)
 
     except argparse.ArgumentError as e:
         print(f"Error parsing command-line arguments: {e}")
@@ -52,7 +53,8 @@ def face_match():
     try:
         logging.info("STEP 3 --------->   Reading encodings from database")
         # Load encodings database
-        
+        # print("directory_path:", directory_path)
+        # print("#########")
         encodings=read(directory_path) 
         if isinstance(encodings, str):
             logging.error(f"we have error in pickel file: {directory_path} may be its directory incorrect or error in pickeling file")
