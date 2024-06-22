@@ -1,3 +1,5 @@
 logs/*
 encodings_logs/*
 src/__pycache__/*
+images_databases/*
+test_images

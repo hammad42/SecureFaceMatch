@@ -1,7 +1,6 @@
 import streamlit as st
 import os
 from PIL import Image
-
 import subprocess
 
 # Directory paths
@@ -10,12 +9,9 @@ os.makedirs(upload_folder, exist_ok=True)
 processingzone_path=upload_folder
 processedzone_path='/home/hammad/python_workspace/SecureFaceMatch/images_databases/processed_zone'
 database_file='/home/hammad/python_workspace/SecureFaceMatch/database_encodings/encodings.pkl'
+testing_image='/home/hammad/python_workspace/SecureFaceMatch/images_databases/testing_image'
 
 
-
-# Assume the following functions are defined in your scripts
-# from main import enroll_face
-# from encodings import generate_encodings
 
 def save_uploaded_file(uploaded_file, folder):
     if uploaded_file is not None:
@@ -25,28 +21,60 @@ def save_uploaded_file(uploaded_file, folder):
         return file_path
     return None
 
-st.title("Face Management App")
+def run_subprocess(command):
+    try:
+        result = subprocess.run(command, capture_output=True, text=True, check=True)
+        st.success("Process completed successfully.")
+        return result.stdout
+    except subprocess.CalledProcessError as e:
+        st.error(f"An error occurred: {e.stderr}")
+        return None
 
 uploaded_file = st.file_uploader("Upload a file", type=["png", "jpg", "jpeg","webp"])
-if uploaded_file is not None:
-    file_path = save_uploaded_file(uploaded_file, upload_folder)
-    if file_path:
-        st.success(f"File saved at {file_path}")
-        image = Image.open(file_path)
-        st.image(image, caption="Uploaded Image", use_column_width=True)
 
-# Create a button in the Streamlit app
+st.title("Face Management App")
+
+
+
 if st.button('Enroll Face'):
-    result = subprocess.run(
-    ['/home/hammad/hello/bin/python3.12', '/home/hammad/thesis/SecureFaceMatch-main/encodings.py', processingzone_path, processedzone_path,database_file],
-    capture_output=True,
-    text=True
-    )
 
-    # Print the output of the script
-    print(result.stdout)
+    
+    if uploaded_file is not None:
+        file_path = save_uploaded_file(uploaded_file, upload_folder)
+        if file_path:
+            st.success(f"File saved at {file_path}")
+            image = Image.open(file_path)
+            st.image(image, caption="Uploaded Image", use_column_width=True)
+
+    command = [
+        '/home/hammad/hello/bin/python3.12', 
+        '/home/hammad/thesis/SecureFaceMatch-main/encodings.py', 
+        processingzone_path, 
+        processedzone_path,
+        database_file
+    ]
+    output = run_subprocess(command)
+    if output:
+        st.text(output)
 
 elif st.button('Recognize Face'):
-    print("Face Recognized")
+
+    if uploaded_file is not None:
+        file_path = save_uploaded_file(uploaded_file, testing_image)
+        if file_path:
+            st.success(f"File saved at {file_path}")
+            image = Image.open(file_path)
+            st.image(image, caption="Uploaded Image", use_column_width=True)
+
+
+    command = [
+        '/home/hammad/hello/bin/python3.12', 
+        '/home/hammad/thesis/SecureFaceMatch-main/main.py', 
+        file_path, 
+        database_file
+    ]
+    output = run_subprocess(command)
+    if output:
+        st.text(output)
 else:
     st.write('The button was not clicked.')

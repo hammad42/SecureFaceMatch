@@ -12,7 +12,7 @@ def encoding():
     #procesing zone path is actual jpg file which need to iclude ddatabse encoding 
     #database file is the link of encodings file .pkl
 
-    logs_folder = "/home/hammad/thesis/SecureFaceMatch-main/encodings_logs"
+    logs_folder = "/home/hammad/python_workspace/SecureFaceMatch-main/encodings_logs"
     ### need to implement try and except
     if not os.path.exists(logs_folder):
         os.makedirs(logs_folder)
