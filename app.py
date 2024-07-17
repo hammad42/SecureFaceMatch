@@ -29,10 +29,12 @@ def run_subprocess(command):
     except subprocess.CalledProcessError as e:
         st.error(f"An error occurred: {e.stderr}")
         return None
+    
+st.title("Face Management App")
 
 uploaded_file = st.file_uploader("Upload a file", type=["png", "jpg", "jpeg","webp"])
 
-st.title("Face Management App")
+
 
 
 
