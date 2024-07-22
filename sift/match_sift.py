@@ -26,7 +26,7 @@ def sift_face_recognition(img1_path, img2_path):
     # Apply Lowe's ratio test
     good_matches = []
     for m,n in knn_matches:
-        if m.distance < 0.75 * n.distance:
+        if m.distance < 0.8* n.distance:
             good_matches.append(m)
 
     # Proceed with Homography if good matches are found
@@ -54,7 +54,7 @@ def sift_face_recognition(img1_path, img2_path):
 
 
 # Paths to the images
-img1_path = '/home/hammad/python_workspace/SecureFaceMatch/images_databases/testing_image/Untitled2.jpeg'
-img2_path = '/home/hammad/python_workspace/SecureFaceMatch/images_databases/testing_image/Virat3.jpeg'
+img1_path = '/home/hammad/python_workspace/SecureFaceMatch/images_databases/processed_zone/Sheikh Rasheed.jpg'
+img2_path = '/home/hammad/python_workspace/SecureFaceMatch/test_images/Will_Smith/Will_Smith1.jpeg'
 
 sift_face_recognition(img1_path, img2_path)
