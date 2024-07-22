@@ -103,7 +103,7 @@ def encoding():
                 unknown_encoding = face_recognition.face_encodings(database)[0]
                 # Add the encoding to the dictionary
                 image=image.split(".")[0]
-                dictt[image] = unknown_encoding 
+                dictt[image] = unknown_encoding # face encodings saving as value of a dictionary while image is name of file
                 
             except Exception as e:
                 print(f"Error: {e}. An unexpected error occurred.")
@@ -136,7 +136,7 @@ def encoding():
 
     logging.info("STEP 5 --------->   updating pickle files.")
     print("STEP 5 --------->   updating pickle files.")
-    database_data.update(dictt)
+    database_data.update(dictt)# updating data dictt contains new data
     logging.info("STEP 6 --------->   Dumping pickle files in database.")
     print("STEP 6 --------->   Dumping pickle files in database.")
     write.write_pickle(database_file,database_data)

@@ -1,6 +1,11 @@
 import pickle
 
 def write_pickle(filename,data_to_pickle):
+    """
+    filename: name of databse file
+    data_to_pickle: data 
+    
+    """
     try:
         with open(filename,'wb') as file:
             pickle.dump(data_to_pickle,file)
