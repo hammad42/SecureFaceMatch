@@ -8,7 +8,7 @@ upload_folder = "/home/hammad/python_workspace/SecureFaceMatch/images_databases/
 os.makedirs(upload_folder, exist_ok=True)
 processingzone_path=upload_folder
 processedzone_path='/home/hammad/python_workspace/SecureFaceMatch/images_databases/processed_zone'
-database_file='/home/hammad/python_workspace/SecureFaceMatch/database_encodings/encodings.pkl'
+database_file='/home/hammad/python_workspace/SecureFaceMatch/database_encodings/encodings2.pkl'
 testing_image='/home/hammad/python_workspace/SecureFaceMatch/images_databases/testing_image'
 
 

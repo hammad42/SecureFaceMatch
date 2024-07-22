@@ -30,31 +30,31 @@ def sift_face_recognition(img1_path, img2_path):
             good_matches.append(m)
 
     # Proceed with Homography if good matches are found
-    if len(good_matches) > 10:
-        src_pts = np.float32([ keypoints1[m.queryIdx].pt for m in good_matches ]).reshape(-1,1,2)
-        dst_pts = np.float32([ keypoints2[m.trainIdx].pt for m in good_matches ]).reshape(-1,1,2)
+    # if len(good_matches) > 10:
+    # src_pts = np.float32([ keypoints1[m.queryIdx].pt for m in good_matches ]).reshape(-1,1,2)
+    # dst_pts = np.float32([ keypoints2[m.trainIdx].pt for m in good_matches ]).reshape(-1,1,2)
 
-        # Compute Homography
-        M, mask = cv2.findHomography(src_pts, dst_pts, cv2.RANSAC, 5.0)
-        matchesMask = mask.ravel().tolist()
+    # # Compute Homography
+    # M, mask = cv2.findHomography(src_pts, dst_pts, cv2.RANSAC, 5.0)
+    # matchesMask = mask.ravel().tolist()
 
-        # Draw inliers
-        draw_params = dict(matchColor = (0,255,0), singlePointColor = None, matchesMask = matchesMask, flags = 2)
-        result = cv2.drawMatches(img1, keypoints1, img2, keypoints2, good_matches, None, **draw_params)
-        print(len(good_matches))
-        # Display results
-        # cv2.imshow('Result', result)
-        # cv2.waitKey(0)
-        # cv2.destroyAllWindows()
-    else:
-        print("Not enough matches are found - {}/{}".format(len(good_matches), 10))
+    # # Draw inliers
+    # draw_params = dict(matchColor = (0,255,0), singlePointColor = None, matchesMask = matchesMask, flags = 2)
+    # result = cv2.drawMatches(img1, keypoints1, img2, keypoints2, good_matches, None, **draw_params)
+    print(len(good_matches))
+    # # Display results
+    # cv2.imshow('Result', result)
+    # cv2.waitKey(0)
+    # cv2.destroyAllWindows()
+    # else:
+    #     print("Not enough matches are found - {}/{}".format(len(good_matches), 10))aaa
 
 
 
 
 
 # Paths to the images
-img1_path = '/home/hammad/python_workspace/SecureFaceMatch/images_databases/processed_zone/Sheikh Rasheed.jpg'
-img2_path = '/home/hammad/python_workspace/SecureFaceMatch/test_images/Will_Smith/Will_Smith1.jpeg'
+img1_path = '/home/hammad/python_workspace/SecureFaceMatch/images_databases/processed_zone/Joe Biden.jpg'
+img2_path = '/home/hammad/python_workspace/SecureFaceMatch/test_images/people/Joe_Biden/Joe_Biden1.jpeg'
 
 sift_face_recognition(img1_path, img2_path)

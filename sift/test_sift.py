@@ -2,7 +2,7 @@ import cv2
 import matplotlib.pyplot as plt
 
 # Load the image
-image = cv2.imread('/home/hammad/python_workspace/SecureFaceMatch/test_images/Jim_Carrey/Jim_Carrey1.jpeg')
+image = cv2.imread('/home/hammad/python_workspace/SecureFaceMatch/test_images/objects/spoon1.jpeg')
 if image is None:
     print("Error loading image")
 else:
