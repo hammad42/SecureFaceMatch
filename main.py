@@ -8,7 +8,7 @@ from src.sift_match import sift_face_recognition
 from src.filter_sift_encoding import filter_sift
 
 def face_match():
-    logs_folder = "/home/hammad/thesis/SecureFaceMatch/logs"
+    logs_folder = "/home/hammad/python_workspace/SecureFaceMatch/logs"
     if not os.path.exists(logs_folder):
         os.makedirs(logs_folder)
     # Set up logging
@@ -86,7 +86,7 @@ def face_match():
 
     # Extract keys where the value is True
     true_keys_face = [key for key, value in dictt.items() if value[0]] #prediction from face recognition
-    logging.info("True keys: %s", true_keys_face)
+    logging.info("True keys(prediction from face_recognition): %s", true_keys_face)
 
     # Record the end time
     end_time = time.time()
@@ -100,11 +100,20 @@ def face_match():
     # Print a message indicating that the log file has been created
     print(f"Logs are available in: {log_file_path}")
     
-    print(filter_sift(encodings_database,true_keys_face))
+    sift_encodings=filter_sift(encodings_database,true_keys_face)
+    # print(sift_encodings)
+
+    #create loop over sift_match which gives score(good matches) on both images return which has more good matches
+    best_match=[]
+    for key,value in sift_encodings.items():
+        
+        best_match.append({key:sift_face_recognition(known_image_path,value)})
+    # print(best_match)
+
 
     
 
-    return true_keys_face
+    return true_keys_face,best_match
 
 # database_file = r"E:/study/thesis/Practical_data/workspace/SecureFaceMatch/database_encodings/face_encodings.pkl"
 # known_image_path = r"E:/study/thesis/Practical_data/workspace/SecureFaceMatch/test_images/abc.jpg"

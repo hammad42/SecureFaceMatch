@@ -8,7 +8,7 @@ upload_folder = "/home/hammad/python_workspace/SecureFaceMatch/images_databases/
 os.makedirs(upload_folder, exist_ok=True)
 processingzone_path=upload_folder
 processedzone_path='/home/hammad/python_workspace/SecureFaceMatch/images_databases/processed_zone'
-database_file='/home/hammad/python_workspace/SecureFaceMatch/database_encodings/encodings2.pkl'
+database_file='/home/hammad/python_workspace/SecureFaceMatch/database_encodings/dual_encodings.pkl'
 testing_image='/home/hammad/python_workspace/SecureFaceMatch/images_databases/testing_image'
 
 
@@ -50,7 +50,7 @@ if st.button('Enroll Face'):
 
     command = [
         '/home/hammad/hello/bin/python3.12', 
-        '/home/hammad/thesis/SecureFaceMatch-main/encodings.py', 
+        '/home/hammad/python_workspace/SecureFaceMatch/encodings.py', 
         processingzone_path, 
         processedzone_path,
         database_file
@@ -71,7 +71,7 @@ elif st.button('Recognize Face'):
 
     command = [
         '/home/hammad/hello/bin/python3.12', 
-        '/home/hammad/thesis/SecureFaceMatch-main/main.py', 
+        '/home/hammad/python_workspace/SecureFaceMatch/main.py', 
         file_path, 
         database_file
     ]

@@ -1,6 +1,10 @@
 import cv2
 
 def sift_face_recognition(img_path, descriptors_known):
+    """
+    img_path: path of image which needs to be predicted
+    descriptors_known: descriptors or encodings of known image present in database pkl file
+    """
     # Load images in grayscale
     img = cv2.imread(img_path, cv2.IMREAD_GRAYSCALE)
     
