@@ -7,6 +7,7 @@ import logging
 import time
 import argparse
 from src.file_or_directory import checking_file_or_directory
+from src.sift_encodings import sift_descriptors
 
 def encoding():
     #procesing zone path is actual jpg file which need to iclude ddatabse encoding 
@@ -59,7 +60,7 @@ def encoding():
                 logging.info("STEP 1a --------->   encodings is not a file. Kindly input encodings file name.")
                 return 
             elif os.path.exists(database_file)!= True:
-                database_file = input("you entered a file which is not pickel. input fully qualified name of file with its directory which is pickel")
+                database_file = input("you entered a file which is not pickel. input fully qualified name of file with its directory which is pickel ")
                 with open(database_file, 'wb') as f:
                     pass  # This line does nothing, effectively creating an empty file
                 file_empty=True
@@ -89,7 +90,7 @@ def encoding():
     logging.info("STEP 2 --------->   checking files in processing zone.")
     print("STEP 2 --------->   checking files in processing zone.")
     database_list= os.listdir(processingzone_path)
-    
+
     print(database_list)
     logging.info(f"Files found in processing zone --------->   {database_list}")
     dictt={}
@@ -103,7 +104,9 @@ def encoding():
                 unknown_encoding = face_recognition.face_encodings(database)[0]
                 # Add the encoding to the dictionary
                 image=image.split(".")[0]
-                dictt[image] = unknown_encoding # face encodings saving as value of a dictionary while image is name of file
+                #encodings from sift features added here 
+                #sift_descriptors(image_path)
+                dictt[image] = [unknown_encoding,sift_descriptors(image_path)] # face encodings saving as value of a dictionary while image is name of file
                 
             except Exception as e:
                 print(f"Error: {e}. An unexpected error occurred.")

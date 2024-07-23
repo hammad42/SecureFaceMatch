@@ -4,9 +4,11 @@ import time
 from src.pickle_read import read_pickle as read
 import logging
 import argparse
+from src.sift_match import sift_face_recognition
+from src.filter_sift_encoding import filter_sift
 
 def face_match():
-    logs_folder = "/home/hammad/thesis/SecureFaceMatch-main/logs"
+    logs_folder = "/home/hammad/thesis/SecureFaceMatch/logs"
     if not os.path.exists(logs_folder):
         os.makedirs(logs_folder)
     # Set up logging
@@ -21,12 +23,12 @@ def face_match():
     try:
         parser = argparse.ArgumentParser(description='This file is used to Recognize person in image.')
         parser.add_argument('known_image_path', help='Input the path of which needs to recognize')
-        parser.add_argument('directory_path', help='Input the path where encodings file is present')
+        parser.add_argument('database_file', help='Input the path where encodings file is present')
 
         args = parser.parse_args()
         known_image_path=args.known_image_path
-        directory_path=args.directory_path
-        #print("directory_path:", directory_path)
+        database_file=args.database_file
+        #print("database_file:", database_file)
 
     except argparse.ArgumentError as e:
         print(f"Error parsing command-line arguments: {e}")
@@ -53,12 +55,12 @@ def face_match():
     try:
         logging.info("STEP 3 --------->   Reading encodings from database")
         # Load encodings database
-        # print("directory_path:", directory_path)
+        # print("database_file:", database_file)
         # print("#########")
-        encodings=read(directory_path) 
+        encodings=read(database_file) 
         if isinstance(encodings, str):
-            logging.error(f"we have error in pickel file: {directory_path} may be its directory incorrect or error in pickeling file")
-            print(f"we have error in pickel file: {directory_path} may be its directory incorrect or error in pickeling file")
+            logging.error(f"we have error in pickel file: {database_file} may be its directory incorrect or error in pickeling file")
+            print(f"we have error in pickel file: {database_file} may be its directory incorrect or error in pickeling file")
             return "we have error in pickel file may be its directory incorrect or error in pickeling file"
         else:    
             encodings_database = encodings
@@ -76,15 +78,15 @@ def face_match():
     for image in encodings_database:
         try: 
             # Compare faces
-            results = face_recognition.compare_faces([known_encoding], encodings_database[image])
+            results = face_recognition.compare_faces([known_encoding], encodings_database[image][0])# comparing with face_recognition [0] is used for
             dictt[image] = results
         except Exception as e:
             logging.error(f"Error comparing faces for {image}: {e}")
             print(f"Logs are available in: {log_file_path}")
 
     # Extract keys where the value is True
-    true_keys = [key for key, value in dictt.items() if value[0]]
-    logging.info("True keys: %s", true_keys)
+    true_keys_face = [key for key, value in dictt.items() if value[0]] #prediction from face recognition
+    logging.info("True keys: %s", true_keys_face)
 
     # Record the end time
     end_time = time.time()
@@ -97,10 +99,14 @@ def face_match():
 
     # Print a message indicating that the log file has been created
     print(f"Logs are available in: {log_file_path}")
+    
+    print(filter_sift(encodings_database,true_keys_face))
 
-    return true_keys
+    
 
-# directory_path = r"E:/study/thesis/Practical_data/workspace/SecureFaceMatch/database_encodings/face_encodings.pkl"
+    return true_keys_face
+
+# database_file = r"E:/study/thesis/Practical_data/workspace/SecureFaceMatch/database_encodings/face_encodings.pkl"
 # known_image_path = r"E:/study/thesis/Practical_data/workspace/SecureFaceMatch/test_images/abc.jpg"
 #e:/study/thesis/Practical_data/workspace/SecureFaceMatch/face_compare/Scripts/python.exe e:/study/thesis/Practical_data/workspace/SecureFaceMatch/main.py "E:\study\thesis\Practical_data\workspace\SecureFaceMatch\test_images\Morgan Freeman\Morgan Freeman2.jpeg" "E:\study\thesis\Practical_data\workspace\SecureFaceMatch\database_encodings\encodings.pkl"
 print(face_match())
