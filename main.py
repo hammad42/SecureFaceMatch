@@ -41,7 +41,7 @@ def face_match():
         # Load known image
         logging.info("STEP 2 --------->   Taking encoding for an object")
         known_image = face_recognition.load_image_file(known_image_path)
-        known_encoding = face_recognition.face_encodings(known_image)[0]
+        known_encoding = face_recognition.face_encodings(known_image)[0]# when image contains non facial object it will throw error of /home/hammad/python_workspace/SecureFaceMatch/test_images/objects/spoon2.png
     except FileNotFoundError as e:
         logging.error(f"Error: {e}. Make sure the file paths are correct for testing object.")
         print(f"Error: {e}. Make sure the file paths are correct for testing object.")
