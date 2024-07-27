@@ -1,0 +1,4 @@
+source hello/bin/activate
+
+
+streamlit run  /home/hammad/python_workspace/SecureFaceMatch/app2.py
